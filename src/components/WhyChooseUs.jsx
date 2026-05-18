@@ -1,132 +1,72 @@
-import { Container, Card } from './shared'
-import { motion } from 'framer-motion'
-import { useScrollReveal } from '../hooks'
+import siteImg from '../assets/site.jpeg'
+import site2Img from '../assets/site2.jpeg'
+import paintingImageImg from '../assets/painting_image.jpeg'
+import image2Img from '../assets/image2.jpeg'
 
 export default function WhyChooseUs() {
-  const revealProps = useScrollReveal({ type: 'fade-up', delay: 0.2 })
-
-  const benefits = [
-    {
-      icon: '🎯',
-      title: 'Structured Process',
-      description:
-        'Every project follows a systematic approach ensuring consistency and quality at every stage.',
-    },
-    {
-      icon: '👁️',
-      title: 'Expert Supervision',
-      description:
-        'Our experienced team oversees every detail, guaranteeing professional execution and attention.',
-    },
-    {
-      icon: '🎨',
-      title: 'Quality Materials',
-      description:
-        'We source only premium materials and guide clients on proper selection for optimal results.',
-    },
-    {
-      icon: '💬',
-      title: 'Transparent Communication',
-      description:
-        'Clear timelines, honest assessments, and regular updates keep clients informed throughout.',
-    },
-    {
-      icon: '💰',
-      title: 'Competitive Pricing',
-      description:
-        'Best value for money without compromising on quality or professional standards.',
-    },
-    {
-      icon: '✓',
-      title: 'Warranty Backed',
-      description:
-        'Confidence in our workmanship backed by comprehensive warranties on all projects.',
-    },
-  ]
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-  }
-
   return (
-    <section id="why" className="py-24 px-4 md:px-0 bg-cream relative overflow-hidden">
-      {/* Background decorations */}
-      <div className="absolute -top-40 right-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 -left-32 w-96 h-96 bg-primary-light/10 rounded-full blur-3xl" />
+    <section id="why">
+      <div className="why-header reveal">
+        <div className="section-tag">Why Clients Choose Us</div>
+        <h2 className="section-title">Built on Process. Delivered with Precision.</h2>
+        <div className="divider"></div>
+        <p className="section-sub">
+          Every decision we make is rooted in structure — from first assessment to final handover.
+        </p>
+      </div>
+      <div className="why-grid">
+        <div className="why-card reveal why-card--has-images">
+          <div className="why-icon">🔍</div>
+          <h3>We Start with Assessment, Not Assumptions</h3>
+          <p>Every project begins with a proper review of surfaces, conditions, measurements, access challenges, and project requirements before work starts.</p>
+          <div className="why-card-images">
+            <div className="why-card-img">
+              <img src={siteImg} alt="Site assessment — team reviewing building exterior" />
+              <span className="why-img-caption">On-site project assessment</span>
+            </div>
+            <div className="why-card-img">
+              <img src={site2Img} alt="Interns measuring walls during site assessment" />
+              <span className="why-img-caption">Surface measurement in progress</span>
+            </div>
+          </div>
+        </div>
 
-      <Container>
-        <motion.div className="text-center mb-20" {...revealProps}>
-          <motion.div
-            className="inline-block text-sm font-medium text-primary-dark uppercase tracking-widest mb-6 px-4 py-2 bg-primary/10 rounded-full"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-          >
-            Why Clients Choose Us
-          </motion.div>
+        <div className="why-card reveal why-card--has-images">
+          <div className="why-icon">✨</div>
+          <h3>Beautiful Finishes Begin Before the First Coat</h3>
+          <p>Strong results depend on the right preparation — scraping, sanding, patching, crack treatment, damp treatment, and suitable primers where required.</p>
+          <div className="why-card-images why-card-images--single">
+            <div className="why-card-img">
+              <img src={paintingImageImg} alt="Team applying paint coat on interior column" />
+              <span className="why-img-caption">Supervised execution — interior coat application</span>
+            </div>
+          </div>
+        </div>
 
-          <h2 className="font-serif text-5xl md:text-6xl font-bold text-text mb-6 leading-tight">
-            Built on Process. Delivered with Precision.
-          </h2>
+        <div className="why-card reveal">
+          <div className="why-icon">📋</div>
+          <h3>We Value Process Control On Site</h3>
+          <p>We do not leave outcomes to chance. Our work includes supervision, coat-by-coat checks, drying-time control, and site orderliness throughout.</p>
+        </div>
 
-          <p className="text-lg text-slate font-light max-w-3xl mx-auto leading-relaxed">
-            Every decision we make is rooted in structure — from first assessment to final
-            handover.
-          </p>
-        </motion.div>
+        <div className="why-card reveal">
+          <div className="why-icon">💬</div>
+          <h3>We Keep Clients Informed</h3>
+          <p>We believe transparency matters. We provide updates, share progress where needed, and communicate variations early — no surprises.</p>
+        </div>
 
-        {/* Benefits Grid */}
-        <motion.div
-          className="grid md:grid-cols-3 gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          {benefits.map((benefit, idx) => (
-            <motion.div key={idx} variants={itemVariants}>
-              <motion.div
-                className="h-full bg-gradient-to-br from-white to-grey rounded-2xl p-8 border border-white/50 transition-colors group cursor-pointer why-card sr-3d"
-              >
-                <motion.div
-                  className="text-5xl mb-6 inline-block"
-                  animate={{ y: [0, -5, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, delay: idx * 0.2 }}
-                >
-                  {benefit.icon}
-                </motion.div>
-
-                <h3 className="font-serif text-xl font-bold text-text mb-3 group-hover:text-primary transition-colors">
-                  {benefit.title}
-                </h3>
-
-                <p className="text-slate font-light leading-relaxed">{benefit.description}</p>
-
-                {/* Accent line */}
-                <motion.div
-                  className="h-1 bg-gradient-to-r from-primary to-primary-dark rounded-full mt-6"
-                  initial={{ width: 0 }}
-                  whileHover={{ width: '100%' }}
-                  transition={{ duration: 0.3 }}
-                />
-              </motion.div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </Container>
+        <div className="why-card reveal why-card--has-images why-card--inspect">
+          <div className="why-icon">✅</div>
+          <h3>We Inspect Before Handover</h3>
+          <p>Before completion, we check for patchiness, drips, streaks, sheen inconsistencies, and carry out all necessary touch-ups to ensure expectations are met.</p>
+          <div className="why-card-images why-card-images--single">
+            <div className="why-card-img">
+              <img src={image2Img} alt="Supervisor on ladder inspecting wall finish before handover" />
+              <span className="why-img-caption">Pre-handover inspection — ceiling &amp; wall check</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   )
 }
-

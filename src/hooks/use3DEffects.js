@@ -89,8 +89,23 @@ export function use3DEffects() {
 
     // Small delay to ensure React elements are painted
     setTimeout(() => {
-      const revealElements = document.querySelectorAll('.sr-3d, .sr-left, .sr-right, .gallery-item, .wic-item, .process-step')
-      revealElements.forEach(el => observer.observe(el))
+      // Observe both old sr-* classes AND new .reveal class from reference HTML
+      const revealElements = document.querySelectorAll(
+        '.reveal, .sr-3d, .sr-left, .sr-right, .gallery-item, .wic-item, .process-step'
+      )
+      revealElements.forEach((el, i) => {
+        // Apply staggered delay to .reveal elements for a natural cascade
+        if (el.classList.contains('reveal') && !el.style.transitionDelay) {
+          el.style.transitionDelay = `${(i % 4) * 0.1}s`
+        }
+        observer.observe(el)
+      })
+
+      // Lower threshold so elements in view immediately show
+      const heroEl = document.querySelector('#hero .hero-left')
+      const heroRight = document.querySelector('#hero .hero-right')
+      if (heroEl) { heroEl.classList.add('visible') }
+      if (heroRight) { setTimeout(() => heroRight.classList.add('visible'), 200) }
 
       makeTilt('.why-card', 4, 6)
       makeTilt('.service-card', 3, 5)

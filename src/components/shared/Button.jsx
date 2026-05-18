@@ -8,9 +8,8 @@ const Button = forwardRef(({
   ...props
 }, ref) => {
   const variants = {
-    primary: 'bg-primary hover:bg-primary-dark text-white',
-    secondary: 'bg-primary-light hover:bg-primary text-white',
-    outline: 'border-2 border-primary text-primary hover:bg-primary hover:text-white',
+    primary: 'bg-[#E8783A] text-white hover:bg-[#C45E22] transition-colors',
+    outline: 'border-2 border-[#E8783A] text-[#E8783A] hover:bg-[#E8783A] hover:text-white transition-colors bg-transparent',
   }
 
   const sizes = {

@@ -7,18 +7,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#F38A53',
-        'primary-light': '#F8A87D',
-        'primary-dark': '#D6723E',
-        text: '#3A3C3E',
-        slate: '#7C8083',
+        primary: '#E8783A',
+        'primary-light': '#EFA076',
+        'primary-dark': '#C45E22',
+        text: '#2A2A2A',
+        slate: '#5C6370',
         cream: '#FAFAF8',
         grey: '#F4F4F2',
         dark: '#1E1E1E',
       },
       fontFamily: {
-        serif: ['Cormorant Garamond', 'serif'],
-        sans: ['Jost', 'sans-serif'],
+        serif: ['Playfair Display', 'serif'],
+        sans: ['Inter', 'sans-serif'],
       },
     },
   },

@@ -1,75 +1,101 @@
-import { Container } from './shared'
-import { motion } from 'framer-motion'
-import { useScrollReveal } from '../hooks'
+import workshopImg from '../assets/workshop_seminar1.jpeg'
+import rollerImg from '../assets/roller technique training.jpeg'
+import team3Img from '../assets/Team3.jpeg'
+import paintingImg from '../assets/painting.jpeg'
+import image2Img from '../assets/image2.jpeg'
+import siteImg from '../assets/site.jpeg'
+import workshop2Img from '../assets/workshop_seminar2.jpeg'
+import groupImageImg from '../assets/group_image.jpeg'
+import workshop3Img from '../assets/workshop_seminar3.jpeg'
 
 export default function Impact() {
-  const revealProps = useScrollReveal({ type: 'fade-up', delay: 0.2 })
-
-  const impacts = [
-    {
-      title: 'Industry Standards',
-      description:
-        'Setting new benchmarks for painting quality and professionalism across Ghana.',
-    },
-    {
-      title: 'Community Development',
-      description:
-        'Contributing to employment, skill development, and local community growth.',
-    },
-    {
-      title: 'Innovation & Training',
-      description:
-        'Investing in training programs and introducing modern techniques to the industry.',
-    },
-    {
-      title: 'Sustainable Practices',
-      description:
-        'Promoting eco-friendly materials and environmentally responsible painting methods.',
-    },
-  ]
-
   return (
-    <section id="impact" className="py-20 px-4 md:px-0 bg-white">
-      <Container>
-        <motion.div className="text-center mb-16" {...revealProps}>
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-text mb-2">
-            Impact & Industry Contribution
-          </h2>
-          <h3 className="font-serif text-xl md:text-2xl text-slate mb-6">
-            Beyond the Project. Building the Industry.
-          </h3>
-          <p className="text-lg text-slate font-light max-w-3xl mx-auto">
-            Beyond our project work, we are committed to contributing to the growth and
-            development of the painting and built environment industry.
+    <section id="impact">
+      <div className="impact-grid">
+        <div className="impact-left reveal">
+          <h2 className="section-title">Impact &amp; Industry Contribution</h2>
+          <h3 className="section-sub-heading">Beyond the Project. Building the Industry.</h3>
+          <div className="divider"></div>
+          <p className="section-sub">
+            Beyond our project work, we are committed to contributing to the growth and development of the painting and built environment industry.
           </p>
-        </motion.div>
-
-        {/* Impact Grid */}
-        <div className="grid md:grid-cols-2 gap-8 mt-12">
-          {impacts.map((impact, idx) => (
-            <motion.div
-              key={idx}
-              className="flex gap-6 p-6 bg-cream rounded-lg hover:shadow-md transition-shadow initiative sr-3d"
-              initial={{ opacity: 0, x: idx % 2 === 0 ? -50 : 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <div className="flex-shrink-0">
-                <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center">
-                  <span className="text-white font-serif text-xl font-bold">{idx + 1}</span>
-                </div>
-              </div>
-              <div>
-                <h3 className="font-serif text-xl font-bold text-text mb-2">
-                  {impact.title}
-                </h3>
-                <p className="text-slate font-light">{impact.description}</p>
-              </div>
-            </motion.div>
-          ))}
+          <div className="sdg-chips">
+            <span className="sdg-chip">SDG 4 — Quality Education</span>
+            <span className="sdg-chip">SDG 5 — Gender Equality</span>
+            <span className="sdg-chip">SDG 8 — Decent Work</span>
+          </div>
+          <div className="impact-img">
+            <img src={workshopImg} alt="Industry training session" />
+          </div>
         </div>
-      </Container>
+        <div className="impact-right reveal">
+          <div className="initiative">
+            <h4>Ambiance Vista Summer Internship Program</h4>
+            <p>Supporting and training young women from universities in the built environment with practical, hands-on site experience to bridge the gap between academia and industry.</p>
+            <span className="org-tag">Skills Development</span>
+          </div>
+
+          <div className="initiative">
+            <h4>Women in Colour Initiative</h4>
+            <p>Supporting skills development and creating meaningful opportunities for women in underserved communities to build livelihoods and careers in the painting trade.</p>
+            <span className="org-tag">With Coral Paints</span>
+          </div>
+
+          {/* Women in Colour Gallery */}
+          <div className="wic-gallery-wrap">
+            <div className="wic-gallery-header">
+              <span className="wic-gallery-label">Women in Colour Initiative — In Action</span>
+              <p>A glimpse into the hands-on training, skill-building, and site experience at the heart of this programme.</p>
+            </div>
+            <div className="wic-gallery">
+              <div className="wic-item wic-tall">
+                <img src={rollerImg} alt="Participant rolling paint" />
+                <div className="wic-caption">Hands-On Application Training</div>
+              </div>
+              <div className="wic-item wic-tall">
+                <img src={team3Img} alt="Young woman learning to paint" />
+                <div className="wic-caption">Skills in Action</div>
+              </div>
+              <div className="wic-item wic-tall">
+                <img src={paintingImg} alt="Group of women in Coral coats" />
+                <div className="wic-caption">Cohort Practice Session</div>
+              </div>
+              <div className="wic-item">
+                <img src={image2Img} alt="Painting wall panels" />
+                <div className="wic-caption">Roller Technique Training</div>
+              </div>
+              <div className="wic-item">
+                <img src={siteImg} alt="Interior painting on site" />
+                <div className="wic-caption">Live Site Execution</div>
+              </div>
+              <div className="wic-item">
+                <img src={workshop2Img} alt="Site measurement exercise" />
+                <div className="wic-caption">Site Measurement &amp; Assessment</div>
+              </div>
+              <div className="wic-item wic-wide">
+                <img src={workshop3Img} alt="Coral Dulux training session" />
+                <div className="wic-caption">Industry Partnership Training — Coral Paints × Dulux</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="initiative">
+            <h4>Industry Training &amp; Seminars</h4>
+            <p>Facilitating training sessions and knowledge-sharing programs for painters and industry professionals — raising standards across the sector.</p>
+            <span className="org-tag">Capacity Building</span>
+          </div>
+
+          <div className="initiative">
+            <h4>Collaborations with IDDG</h4>
+            <p>Supporting career guidance initiatives, student engagement programs, and exposure opportunities for young people entering the built environment space in Ghana.</p>
+            <span className="org-tag">Interior Designers &amp; Decorators Ghana</span>
+          </div>
+
+          <div style={{ marginTop: '2rem' }}>
+            <img src={groupImageImg} alt="Industry group photo" style={{ width: '100%', height: '240px', objectFit: 'cover', borderRadius: '4px' }} />
+          </div>
+        </div>
+      </div>
     </section>
   )
 }

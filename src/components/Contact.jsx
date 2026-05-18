@@ -1,177 +1,98 @@
-import { Container } from './shared'
-import { motion } from 'framer-motion'
-import { useScrollReveal } from '../hooks'
 import { useState } from 'react'
+import { FaLinkedin, FaInstagram, FaFacebook, FaTwitter } from 'react-icons/fa'
 
 export default function Contact() {
-  const revealProps = useScrollReveal({ type: 'fade-up', delay: 0.2 })
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: '',
-  })
-  const [submitted, setSubmitted] = useState(false)
+  const [form, setForm] = useState({ name: '', email: '', type: '', message: '' })
 
   const handleChange = (e) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
+    setForm({ ...form, [e.target.name]: e.target.value })
   }
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    console.log('Form submitted:', formData)
-    setSubmitted(true)
-    setFormData({ name: '', email: '', phone: '', message: '' })
-    setTimeout(() => setSubmitted(false), 3000)
+  const handleSubmit = () => {
+    alert('Thank you! We will be in touch shortly.')
+    setForm({ name: '', email: '', type: '', message: '' })
   }
 
   return (
-    <footer id="contact" className="bg-dark text-white py-24 px-4 md:px-0 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-
-      <Container>
-        <div className="grid md:grid-cols-2 gap-12 mb-20">
-          {/* Contact Info */}
-          <motion.div className="space-y-8" {...revealProps}>
-            <div>
-              <h2 className="font-serif text-5xl font-bold mb-6 leading-tight">Get In Touch</h2>
-              <p className="text-white/70 font-light mb-8 text-lg leading-relaxed">
-                Have a project in mind? We'd love to hear from you. Let's discuss your
-                painting needs and how we can help transform your space.
-              </p>
-            </div>
-
-            {/* Contact Details */}
-            <div className="space-y-6">
-              {[
-                { title: 'Address', content: 'Accra, Ghana' },
-                { title: 'Phone', content: '+233 (0) 123 456 789' },
-                { title: 'Email', content: 'info@ambiancevista.com' },
-                { title: 'Hours', content: 'Monday - Friday: 8:00 AM - 5:00 PM\nSaturday: 9:00 AM - 2:00 PM' },
-              ].map((item, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.1 }}
-                  viewport={{ once: true }}
-                >
-                  <h3 className="font-serif text-lg font-bold mb-2 text-primary">{item.title}</h3>
-                  <p className="text-white/70 whitespace-pre-line">{item.content}</p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Contact Form */}
-          <motion.div
-            className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur border border-white/20 rounded-3xl p-8 md:p-10"
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            {submitted && (
-              <motion.div
-                className="mb-6 p-4 bg-green-500/20 border border-green-500/50 rounded-lg text-green-100"
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-              >
-                ✓ Message sent successfully! We'll be in touch soon.
-              </motion.div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {[
-                { label: 'Name', name: 'name', type: 'text', placeholder: 'Your name' },
-                {
-                  label: 'Email',
-                  name: 'email',
-                  type: 'email',
-                  placeholder: 'your@email.com',
-                },
-                {
-                  label: 'Phone',
-                  name: 'phone',
-                  type: 'tel',
-                  placeholder: '+233 (0) 123 456 789',
-                },
-              ].map((field) => (
-                <motion.div key={field.name} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                  <label className="block text-sm font-medium mb-3 text-white/90">
-                    {field.label}
-                  </label>
-                  <input
-                    type={field.type}
-                    name={field.name}
-                    value={formData[field.name]}
-                    onChange={handleChange}
-                    required={field.type !== 'tel'}
-                    className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-primary focus:bg-white/15 transition-all"
-                    placeholder={field.placeholder}
-                  />
-                </motion.div>
-              ))}
-
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                <label className="block text-sm font-medium mb-3 text-white/90">Message</label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows="5"
-                  className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-primary focus:bg-white/15 transition-all resize-none"
-                  placeholder="Tell us about your project..."
-                />
-              </motion.div>
-
-              <motion.button
-                type="submit"
-                className="w-full bg-gradient-to-r from-primary to-primary-dark hover:from-primary-dark hover:to-primary text-white font-medium py-3 rounded-lg transition-all shadow-lg hover:shadow-xl"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Send Message
-              </motion.button>
-            </form>
-          </motion.div>
+    <footer id="contact">
+      <div className="footer-grid">
+        <div className="footer-brand">
+          <div className="footer-logo-text">Ambiance Vista</div>
+          <p>
+            Ambiance Vista is a Ghanaian painting company committed to raising the standard of painting through proper surface preparation, quality materials, skilled execution, and close on-site supervision.
+          </p>
+          <div className="social-links">
+            <a href="#" className="social-link" aria-label="LinkedIn"><FaLinkedin /></a>
+            <a href="#" className="social-link" aria-label="Instagram"><FaInstagram /></a>
+            <a href="#" className="social-link" aria-label="Facebook"><FaFacebook /></a>
+            <a href="#" className="social-link" aria-label="Twitter"><FaTwitter /></a>
+          </div>
         </div>
 
-        {/* Social Links */}
-        <motion.div
-          className="flex justify-center gap-6 py-12 border-t border-white/10"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          viewport={{ once: true }}
-        >
-          {['Facebook', 'Twitter', 'LinkedIn', 'Instagram'].map((social) => (
-            <a
-              key={social}
-              href="#"
-              className="w-12 h-12 rounded-full bg-white/10 hover:bg-primary border border-white/20 hover:border-primary flex items-center justify-center transition-all"
-            >
-              <span className="text-sm">{social[0]}</span>
-            </a>
-          ))}
-        </motion.div>
+        <div className="footer-nav">
+          <h5>Quick Links</h5>
+          <ul>
+            {[
+              ['About Us', '#about'],
+              ['Our Services', '#services'],
+              ['Our Process', '#process'],
+              ['Project Highlights', '#gallery'],
+              ['Impact &amp; Initiatives', '#impact'],
+              ['Partners', '#partners'],
+              ['Contact', '#contact'],
+            ].map(([label, href]) => (
+              <li key={href}>
+                <a href={href} dangerouslySetInnerHTML={{ __html: label }} />
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        {/* Footer Bottom */}
-        <motion.div
-          className="text-center pt-8"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-        >
-          <p className="text-white/60 text-sm">
-            © 2024 Ambiance Vista. All rights reserved. Built with excellence.
-          </p>
-        </motion.div>
-      </Container>
+        <div className="footer-contact">
+          <h5>Get In Touch</h5>
+          <div className="contact-info">
+            <p>📍 Accra, Ghana</p>
+            <p>📞 +233 XXX XXX XXXX</p>
+            <p>✉️ hello@ambiancevista.com</p>
+          </div>
+          <div className="contact-form">
+            <input
+              type="text"
+              name="name"
+              placeholder="Your Name"
+              value={form.name}
+              onChange={handleChange}
+            />
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              value={form.email}
+              onChange={handleChange}
+            />
+            <select name="type" value={form.type} onChange={handleChange}>
+              <option value="" disabled>Project Type</option>
+              <option>Residential Painting</option>
+              <option>Commercial Painting</option>
+              <option>Site Assessment</option>
+              <option>Paint Advisory</option>
+              <option>Surface Preparation</option>
+              <option>Project-Based Support</option>
+            </select>
+            <textarea
+              name="message"
+              placeholder="Tell us about your project..."
+              value={form.message}
+              onChange={handleChange}
+            />
+            <button type="button" onClick={handleSubmit}>Send Message →</button>
+          </div>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <p>© 2025 Ambiance Vista. All rights reserved.</p>
+        <p>Structured. Supervised. Quality Controlled.</p>
+      </div>
     </footer>
   )
 }
-
