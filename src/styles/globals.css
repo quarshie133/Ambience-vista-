@@ -1,0 +1,401 @@
+@import "tailwindcss";
+@config "../../tailwind.config.js";
+
+:root {
+  --primary: #D4724A;
+  --primary-light: #E8916E;
+  --primary-dark: #B85C38;
+  --text: #2A2A2A;
+  --slate: #5C6370;
+  --cream: #FAFAF8;
+  --grey: #F4F4F2;
+  --dark: #1E1E1E;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+  color: var(--text);
+  background-color: var(--cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 600;
+}
+
+p {
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  letter-spacing: 0.3px;
+}
+
+a {
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+/* Smooth scroll reveal animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeftFade {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideRightFade {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Utility animations */
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUpFade 0.6s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.6s ease-out;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   SMOOTH 3D SCROLL & INTERACTION SYSTEM v2
+   ══════════════════════════════════════════════════════ */
+
+/* Global smooth scroll */
+html { scroll-behavior: smooth; }
+
+/* GPU layer promotion for all animated elements */
+.gallery-item,
+.gallery-item img,
+.wic-item,
+.wic-item img,
+.why-card,
+.why-card-img img,
+.service-card,
+.service-card-img-wrap,
+.process-step,
+.partner-badge,
+.initiative {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ── SCROLL REVEAL BASE ── */
+.sr-3d {
+  opacity: 0;
+  transform: perspective(1000px) translateY(60px) rotateX(12deg) scale(0.97);
+  transition:
+    opacity   0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sr-3d.visible {
+  opacity: 1;
+  transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
+}
+
+.sr-left {
+  opacity: 0;
+  transform: perspective(1000px) translateX(-60px) rotateY(10deg) scale(0.97);
+  transition:
+    opacity   0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sr-left.visible {
+  opacity: 1;
+  transform: perspective(1000px) translateX(0) rotateY(0deg) scale(1);
+}
+
+.sr-right {
+  opacity: 0;
+  transform: perspective(1000px) translateX(60px) rotateY(-10deg) scale(0.97);
+  transition:
+    opacity   0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sr-right.visible {
+  opacity: 1;
+  transform: perspective(1000px) translateX(0) rotateY(0deg) scale(1);
+}
+
+/* ── HERO IMAGE — smooth float ── */
+.hero-img-wrap {
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-img-wrap img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(1.08) translateY(0px);
+}
+
+/* ── ABOUT STACK — layered depth ── */
+.about-img-main img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.7s ease;
+  transform: scale(1.04) translateY(0px);
+}
+.about-img-secondary {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.05s,
+              box-shadow 0.7s ease;
+}
+.about-img-stack:hover .about-img-main img {
+  transform: perspective(1200px) rotateY(-3deg) rotateX(2deg)
+             translateZ(12px) scale(1.03);
+  box-shadow: 10px 28px 64px rgba(0,0,0,0.18);
+}
+.about-img-stack:hover .about-img-secondary {
+  transform: perspective(1200px) rotateY(-5deg) rotateX(4deg)
+             translateZ(28px) translate(6px, -10px) scale(1.02);
+  box-shadow: 14px 22px 44px rgba(0,0,0,0.18);
+}
+
+/* ── FOUNDER IMAGE — smooth tilt ── */
+.founder-img-wrap img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.7s ease;
+  transform: scale(1.02) translateY(0px);
+}
+.founder-img-wrap:hover img {
+  transform: perspective(1200px) rotateY(3deg) rotateX(-2deg)
+             translateZ(14px) scale(1.02);
+  box-shadow: -14px 32px 64px rgba(0,0,0,0.18);
+}
+
+/* ── GALLERY items — staggered entrance ── */
+.gallery-item {
+  opacity: 0;
+  transform: perspective(900px) translateY(50px) rotateX(10deg) scale(0.96);
+  transition:
+    opacity   0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gallery-item.visible {
+  opacity: 1;
+  transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
+}
+.gallery-item img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gallery-item:hover img {
+  transform: scale(1.05) translateY(-4px);
+}
+
+/* ── PROCESS STEPS — flip from left ── */
+.process-step {
+  opacity: 0;
+  transform: perspective(800px) translateX(-40px) rotateY(-8deg);
+  transition:
+    opacity       0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform     0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    background    0.3s ease,
+    border-color  0.3s ease;
+}
+.process-step.visible {
+  opacity: 1;
+  transform: perspective(800px) translateX(0) rotateY(0deg);
+}
+
+/* ── CARD TILT reset — smooth snap back ── */
+.why-card,
+.service-card,
+.initiative,
+.partner-badge {
+  transition:
+    transform     0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow    0.6s ease,
+    border-color  0.3s ease,
+    background    0.3s ease;
+}
+
+/* ── SERVICE CARD image hover ── */
+.service-card-img-wrap {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.service-card:hover .service-card-img-wrap {
+  transform: perspective(1000px) rotateX(-3deg) translateY(-5px) scale(1.01);
+}
+
+/* ── PARTNER BADGES ── */
+.partner-badge {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease, box-shadow 0.4s ease;
+}
+.partner-badge:hover {
+  transform: perspective(600px) translateY(-6px) rotateX(4deg) scale(1.03);
+}
+
+/* ── SMOOTH LENIS-STYLE PAGE SCROLL ── */
+body {
+  overscroll-behavior: none;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .sr-3d, .sr-left, .sr-right,
+  .gallery-item, .wic-item, .process-step {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   MOBILE RESPONSIVENESS v3 — COMPLETE OVERHAUL
+   ══════════════════════════════════════════════════════ */
+
+/* ── TABLET 1024px ── */
+@media (max-width: 1024px) {
+  .hero-img-wrap img { height: 460px; }
+  .about-img-main img { height: 460px; }
+  .founder-img-wrap img { height: 500px; }
+}
+
+/* ── MOBILE 768px ── */
+@media (max-width: 768px) {
+  /* ── DISABLE momentum scroll on mobile — use native ── */
+  body { overflow-x: hidden; overscroll-behavior-y: auto; }
+
+  /* ── DISABLE 3D transforms on mobile (performance) ── */
+  .sr-3d, .sr-left, .sr-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .gallery-item, .wic-item, .process-step {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: background 0.3s, border-color 0.3s !important;
+  }
+  .about-img-stack:hover .about-img-main img,
+  .about-img-stack:hover .about-img-secondary,
+  .founder-img-wrap:hover img,
+  .why-card:hover .why-card-img,
+  .service-card:hover .service-card-img-wrap,
+  .hero-img-wrap {
+    transform: none !important;
+  }
+  .hero-img-wrap img,
+  .about-img-main img,
+  .founder-img-wrap img,
+  .gallery-item img,
+  .wic-item img {
+    transform: none !important;
+    will-change: auto;
+  }
+}
