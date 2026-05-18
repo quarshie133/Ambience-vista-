@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import logoImg from '../assets/logo.png'
 import { FaLinkedin, FaInstagram, FaFacebook, FaTwitter } from 'react-icons/fa'
 
 export default function Contact() {
@@ -17,7 +18,10 @@ export default function Contact() {
     <footer id="contact">
       <div className="footer-grid">
         <div className="footer-brand">
-          <div className="footer-logo-text">Ambiance Vista</div>
+          <div className="footer-logo-text">
+            <img src={logoImg} alt="Ambiance Vista" className="nav-logo-img" />
+
+          </div>
           <p>
             Ambiance Vista is a Ghanaian painting company committed to raising the standard of painting through proper surface preparation, quality materials, skilled execution, and close on-site supervision.
           </p>

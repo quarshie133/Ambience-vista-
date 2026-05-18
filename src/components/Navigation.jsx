@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import logo from "../../src/assets/logo.png"
+import logoImg from '../assets/logo.png'
 import './Navigation.css'
 
 export default function Navigation() {
@@ -31,7 +31,7 @@ export default function Navigation() {
   return (
     <nav id="navbar" className={isScrolled ? 'scrolled' : ''}>
       <div className="nav-logo">
-        <span className="nav-brand-text">Ambiance Vista</span>
+        <img src={logoImg} alt="Ambiance Vista" className="nav-logo-img" />
       </div>
       <ul className="nav-links">
         {navLinks.map((link) => (
